@@ -1,0 +1,78 @@
+.motion-ready .hero-kicker,
+.motion-ready .hero-title-line,
+.motion-ready .hero-description,
+.motion-ready .hero-actions {
+  animation: strategic-rise-in 820ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.motion-ready .hero-kicker { animation-delay: 80ms; }
+.motion-ready .hero-title-line:first-child { animation-delay: 180ms; }
+.motion-ready .hero-title-line:nth-child(2) { animation-delay: 300ms; }
+.motion-ready .hero-description { animation-delay: 430ms; }
+.motion-ready .hero-actions { animation-delay: 540ms; }
+.motion-ready .orbital-mark { animation: strategic-mark-in 1250ms cubic-bezier(.16,1,.3,1) 240ms both; }
+.motion-ready .orbital-ring { transform-box: fill-box; transform-origin: center; animation: strategic-orbit-turn 48s linear infinite; }
+.motion-ready .orbital-ellipse { transform-box: fill-box; transform-origin: center; animation: strategic-ellipse-drift 34s ease-in-out infinite alternate; }
+.motion-ready .ellipse-two { animation-direction: alternate-reverse; animation-duration: 41s; }
+.motion-ready .orbital-core { transform-box: fill-box; transform-origin: center; animation: strategic-core-breathe 4.5s ease-in-out infinite; }
+.motion-ready .orbital-node { animation: strategic-node-glint 3.6s ease-in-out infinite; }
+.motion-ready .orbital-node:nth-of-type(2n) { animation-delay: -1.8s; }
+.motion-ready .live-dot { animation: strategic-live-pulse 2s ease-in-out infinite; }
+.motion-ready .project-visual { perspective: 900px; }
+.motion-ready .project-art { transform: translate3d(calc(var(--pointer-x, 0) * -3px), calc(var(--pointer-y, 0) * -3px), 0); transition: transform 350ms ease-out; }
+.motion-ready .project-visual:hover .project-art { transform: translate3d(calc(var(--pointer-x, 0) * -7px), calc(var(--pointer-y, 0) * -7px), 0) scale(1.025); }
+.project-art .art-ring-main { stroke-dasharray: 5 3; animation: strategic-ring-breathe 8s linear infinite; }
+.project-art .art-ring-dash { transform-box: fill-box; transform-origin: center; animation: strategic-dash-rotate 50s linear infinite; }
+.project-art .art-core-light { transform-box: fill-box; transform-origin: center; animation: strategic-light-pulse 2.6s ease-in-out infinite; }
+.project-art .seo-core { transform-box: fill-box; transform-origin: center; animation: strategic-core-breathe 5s ease-in-out infinite; }
+.project-art .campaign-node rect { transition: fill 300ms ease, stroke-opacity 300ms ease; }
+.project-visual:hover .campaign-node rect { fill: #24262b; stroke-opacity: 1; }
+.project-visual:hover .campaign-node:nth-child(odd) { filter: drop-shadow(0 0 8px rgba(197,164,109,.2)); }
+.motion-ready .contact-orbit span { transform-origin: center; animation: strategic-contact-node 8s linear infinite; }
+.motion-ready .contact-orbit span:nth-child(2) { animation-delay: -2.7s; }
+.motion-ready .contact-orbit span:nth-child(3) { animation-delay: -5.4s; }
+.primary-nav a.is-active { color: var(--ink); }
+.primary-nav a.is-active::after { transform: scaleX(1); }
+.primary-nav a::after { content: ""; display: block; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: right; transition: transform 280ms ease; margin-top: 5px; }
+.is-en .primary-nav a::after { transform-origin: left; }
+.capability-group li { position: relative; overflow: hidden; }
+.capability-group li::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(197,164,109,.055), transparent); transform: translateX(-110%); transition: transform 650ms ease; pointer-events: none; }
+.capability-group li:hover::before { transform: translateX(110%); }
+
+@keyframes strategic-rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes strategic-mark-in {
+  from { opacity: 0; transform: scale(.84) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes strategic-orbit-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes strategic-ellipse-drift { from { transform: rotate(-7deg) scale(.98); } to { transform: rotate(7deg) scale(1.02); } }
+@keyframes strategic-core-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+@keyframes strategic-node-glint { 0%,100% { opacity: .65; } 50% { opacity: 1; filter: drop-shadow(0 0 5px rgba(197,164,109,.45)); } }
+@keyframes strategic-live-pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(197,164,109,.08); } 50% { box-shadow: 0 0 0 7px rgba(197,164,109,.025); } }
+@keyframes strategic-ring-breathe { to { stroke-dashoffset: -64; } }
+@keyframes strategic-dash-rotate { to { transform: rotate(360deg); } }
+@keyframes strategic-light-pulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+@keyframes strategic-contact-node { to { transform: rotate(360deg) translateX(22px) rotate(-360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .hero-kicker,
+  .motion-ready .hero-title-line,
+  .motion-ready .hero-description,
+  .motion-ready .hero-actions,
+  .motion-ready .orbital-mark,
+  .motion-ready .orbital-ring {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .project-art *, .contact-orbit, .contact-orbit span { animation: none !important; }
+  .project-art, .motion-ready .project-art, .motion-ready .project-visual:hover .project-art { transform: none !important; transition: none !important; }
+}
