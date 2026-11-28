@@ -12,13 +12,10 @@ import { Posts } from "./src/payload/collections/Posts";
 import { Categories } from "./src/payload/collections/Categories";
 import { Tags } from "./src/payload/collections/Tags";
 import { Media } from "./src/payload/collections/Media";
+import { databaseURL } from "./src/lib/database";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
-// Neon Marketplace variables are namespaced by the integration as STDATA_*.
-// Keep DATABASE_URL as the preferred local/standard deployment override.
-const databaseURL = process.env.DATABASE_URL || process.env.STDATA_DATABASE_URL;
-
 export default buildConfig({
   admin: {
     user: Users.slug,

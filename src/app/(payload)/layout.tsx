@@ -1,11 +1,12 @@
 ﻿import type { Metadata } from "next";
 import "@payloadcms/next/css";
 import "./admin/payload-admin.css";
+import { hasPostgresDatabase } from "@/lib/database";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function PayloadLayout({ children }: { children: React.ReactNode }) {
-  if (process.env.VERCEL === "1" && !process.env.DATABASE_URL?.startsWith("postgres")) {
+  if (process.env.VERCEL === "1" && !hasPostgresDatabase) {
     return <html lang="fa" dir="rtl"><body>{children}</body></html>;
   }
   const config = (await import("@payload-config")).default;

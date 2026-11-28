@@ -1,8 +1,9 @@
 import config from "@payload-config";
 import { REST_DELETE, REST_GET, REST_OPTIONS, REST_PATCH, REST_POST, REST_PUT } from "@payloadcms/next/routes";
 import { NextResponse } from "next/server";
+import { hasPostgresDatabase } from "@/lib/database";
 
-const databaseUnavailable = () => process.env.VERCEL === "1" && !process.env.DATABASE_URL?.startsWith("postgres");
+const databaseUnavailable = () => process.env.VERCEL === "1" && !hasPostgresDatabase;
 const unavailable = () => NextResponse.json({ error: "CMS database is not configured" }, { status: 503 });
 
 const get = REST_GET(config);
