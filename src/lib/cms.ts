@@ -3,7 +3,8 @@ import config from "@payload-config";
 
 // Compatibility facade: the existing public blog pages keep their data shape,
 // while content is now stored and edited in the Persian Payload CMS.
-export const cmsConfigured = Boolean(process.env.PAYLOAD_SECRET);
+const runningOnVercel = process.env.VERCEL === "1";
+export const cmsConfigured = Boolean(process.env.PAYLOAD_SECRET) && (!runningOnVercel || Boolean(process.env.DATABASE_URL?.startsWith("postgres")));
 
 let payloadPromise: ReturnType<typeof getPayload> | undefined;
 const cms = () => (payloadPromise ??= getPayload({ config }));
@@ -127,16 +128,19 @@ async function publishedQuery(extraWhere: CmsDoc = {}, start = 0, end = 12) {
 }
 
 export async function fetchPublishedPosts(start = 0, end = 12) {
+  if (!cmsConfigured) return [];
   const result = await publishedQuery({}, start, end);
   return result.docs.map((doc) => mapPost(doc as CmsDoc));
 }
 
 export async function fetchPostCount() {
+  if (!cmsConfigured) return 0;
   const result = await publishedQuery({}, 0, 1);
   return result.totalDocs;
 }
 
 export async function fetchPostBySlug(slug: string) {
+  if (!cmsConfigured) return null;
   const payload = await cms();
   const result = await payload.find({
     collection: "posts", depth: 2, limit: 1,
@@ -147,6 +151,7 @@ export async function fetchPostBySlug(slug: string) {
 }
 
 export async function fetchTaxonomy(type: "category" | "tag", slug: string, start = 0, end = 12) {
+  if (!cmsConfigured) return null;
   const payload = await cms();
   const collection = type === "category" ? "categories" : "tags";
   const taxResult = await payload.find({ collection, limit: 1, where: { slug: { equals: slug } }, overrideAccess: false });
@@ -164,6 +169,7 @@ export async function fetchTaxonomy(type: "category" | "tag", slug: string, star
 }
 
 export async function fetchSitemapEntries() {
+  if (!cmsConfigured) return { posts: [], categories: [], tags: [] };
   const payload = await cms();
   const postsResult = await publishedQuery({}, 0, 1000);
   const categoriesResult = await payload.find({ collection: "categories", limit: 1000, overrideAccess: false });
