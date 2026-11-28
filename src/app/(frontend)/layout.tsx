@@ -26,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@context": "https://schema.org", "@type": "Organization", name: "STMarketing",
     url: getSiteOrigin(), logo: `${getSiteOrigin()}/icon.svg`,
   } : null;
-  const personData = getSiteOrigin() && !profile.name.startsWith("[") ? {
+  const personData = getSiteOrigin() && !profile.name.startsWith("[") && profile.name !== "STMarketing" ? {
     "@context": "https://schema.org", "@type": "Person", name: profile.name,
     url: getSiteOrigin(),
     sameAs: [profile.linkedin, profile.instagram, profile.website].filter(Boolean),

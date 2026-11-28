@@ -70,7 +70,7 @@ export default async function BlogIndex() {
                 ? "مقاله‌ای برای نمایش عمومی وجود ندارد. نوشته‌ها پس از تکمیل و انتشار از پنل مدیریت در همین صفحه نمایش داده می‌شوند."
                 : "سامانه مدیریت محتوا هنوز آماده اتصال نیست. برای بررسی تنظیمات به پنل مدیریت مراجعه کنید."}
             </p>
-            <Link href="/admin/collections/posts">مدیریت مقاله‌ها <span aria-hidden="true">←</span></Link>
+            {cmsConfigured && <Link href="/admin/collections/posts">مدیریت مقاله‌ها <span aria-hidden="true">←</span></Link>}
           </div>
         )}
 

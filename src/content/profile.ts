@@ -1,5 +1,5 @@
 export const profile = {
-  name: "[نام کامل]", titleFa: "استراتژیست برند و بازاریابی | معماری محتوا، کمپین و عملیات رشد",
+  name: "STMarketing", titleFa: "استراتژیست برند و بازاریابی | معماری محتوا، کمپین و عملیات رشد",
   titleEn: "Brand Strategy & Growth Marketing | Content Architecture & Marketing Operations",
   introFa: "من استراتژی را به روایت، و روایت را به اجرا وصل می‌کنم. از تحلیل رقبا و شناخت بازار تا معماری برند، طراحی قیف فروش، کمپین‌های بازاریابی و مدیریت عملیات محتوایی.",
   introEn: "I connect strategy to narrative, and narrative to execution—from competitive intelligence and market understanding to brand architecture, sales funnels, campaigns, and content operations.",

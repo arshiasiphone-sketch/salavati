@@ -6,7 +6,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const { lang } = await searchParams;
   const en = lang === "en";
   return {
-    title: `${profile.name} | STMarketing`,
+    title: profile.name === "STMarketing" ? "STMarketing | Brand Strategy & Marketing" : `${profile.name} | STMarketing`,
     description: en ? profile.introEn : profile.introFa,
     openGraph: { title: `${profile.name} — STMarketing`, description: en ? profile.introEn : profile.introFa, siteName: "STMarketing", locale: en ? "en_US" : "fa_IR" },
   };
