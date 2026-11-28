@@ -4,7 +4,8 @@ import config from "@payload-config";
 // Compatibility facade: the existing public blog pages keep their data shape,
 // while content is now stored and edited in the Persian Payload CMS.
 const runningOnVercel = process.env.VERCEL === "1";
-export const cmsConfigured = Boolean(process.env.PAYLOAD_SECRET) && (!runningOnVercel || Boolean(process.env.DATABASE_URL?.startsWith("postgres")));
+const databaseURL = process.env.DATABASE_URL || process.env.STDATA_DATABASE_URL;
+export const cmsConfigured = Boolean(process.env.PAYLOAD_SECRET) && (!runningOnVercel || Boolean(databaseURL?.startsWith("postgres")));
 
 let payloadPromise: ReturnType<typeof getPayload> | undefined;
 const cms = () => (payloadPromise ??= getPayload({ config }));

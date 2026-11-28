@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { buildConfig } from "payload";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
-import { postgresAdapter } from "@payloadcms/db-postgres";
+import { postgresAdapter, type MigrateUpArgs } from "@payloadcms/db-postgres";
+import { pushDevSchema } from "@payloadcms/drizzle";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { fa } from "@payloadcms/translations/languages/fa";
@@ -15,6 +16,22 @@ import { Media } from "./src/payload/collections/Media";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
+// Neon Marketplace variables are namespaced by the integration as STDATA_*.
+// Keep DATABASE_URL as the preferred local/standard deployment override.
+const databaseURL = process.env.DATABASE_URL || process.env.STDATA_DATABASE_URL;
+
+// The project had no migration history when its first persistent CMS database
+// was connected. Bootstrap the empty Postgres schema once through Payload's
+// schema synchronizer, then let Payload record this migration as applied.
+const initialBlogSchemaMigration = {
+  name: "20261128_initial_blog_schema",
+  up: async ({ payload }: MigrateUpArgs) => {
+    await pushDevSchema(payload.db as unknown as Parameters<typeof pushDevSchema>[0]);
+  },
+  down: async () => {
+    throw new Error("The initial blog schema migration is intentionally irreversible.");
+  },
+};
 
 export default buildConfig({
   admin: {
@@ -38,10 +55,10 @@ export default buildConfig({
     fallbackLanguage: "fa",
   },
   secret: process.env.PAYLOAD_SECRET || "",
-  db: process.env.DATABASE_URL?.startsWith("postgres")
-    ? postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL } })
+  db: databaseURL?.startsWith("postgres")
+    ? postgresAdapter({ pool: { connectionString: databaseURL }, prodMigrations: [initialBlogSchemaMigration] })
     : sqliteAdapter({
-        client: { url: process.env.DATABASE_URL || `file:${path.resolve(dirname, "./data/content.sqlite")}` },
+        client: { url: databaseURL || `file:${path.resolve(dirname, "./data/content.sqlite")}` },
         push: true,
       }),
   plugins: process.env.BLOB_READ_WRITE_TOKEN
