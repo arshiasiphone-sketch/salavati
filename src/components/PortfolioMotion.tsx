@@ -12,7 +12,6 @@ export default function PortfolioMotion({ language }: { language: "fa" | "en" })
     scope.classList.add("motion-ready");
 
     const loadScrollMotion = () => {
-      window.removeEventListener("scroll", loadScrollMotion);
       void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([gsapModule, triggerModule]) => {
         if (cancelled) return;
         const gsap = gsapModule.gsap;
@@ -65,7 +64,10 @@ export default function PortfolioMotion({ language }: { language: "fa" | "en" })
       });
     };
 
-    window.addEventListener("scroll", loadScrollMotion, { passive: true, once: true });
+    // Initialize scroll-linked motion as soon as the component mounts. Deferring
+    // the GSAP chunk until the first scroll made touch users miss the reveal
+    // setup when they began scrolling before the chunk finished loading.
+    loadScrollMotion();
     const projectVisuals = scope.querySelectorAll<HTMLElement>(".project-visual");
     const galleryWindows = scope.querySelectorAll<HTMLElement>("[data-gallery-window]");
     const handlePointer = (event: PointerEvent) => {
@@ -94,7 +96,7 @@ export default function PortfolioMotion({ language }: { language: "fa" | "en" })
     };
     projectVisuals.forEach((visual) => { visual.addEventListener("pointermove", handlePointer); visual.addEventListener("pointerleave", resetPointer); });
     galleryWindows.forEach((visual) => { visual.addEventListener("pointermove", handleGalleryPointer); visual.addEventListener("pointerleave", resetGalleryPointer); });
-    return () => { cancelled = true; scope.classList.remove("motion-ready"); window.removeEventListener("scroll", loadScrollMotion); projectVisuals.forEach((visual) => { visual.removeEventListener("pointermove", handlePointer); visual.removeEventListener("pointerleave", resetPointer); }); galleryWindows.forEach((visual) => { visual.removeEventListener("pointermove", handleGalleryPointer); visual.removeEventListener("pointerleave", resetGalleryPointer); }); revert?.(); };
+    return () => { cancelled = true; scope.classList.remove("motion-ready"); projectVisuals.forEach((visual) => { visual.removeEventListener("pointermove", handlePointer); visual.removeEventListener("pointerleave", resetPointer); }); galleryWindows.forEach((visual) => { visual.removeEventListener("pointermove", handleGalleryPointer); visual.removeEventListener("pointerleave", resetGalleryPointer); }); revert?.(); };
   }, [language]);
 
   return null;

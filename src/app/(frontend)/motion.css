@@ -62,6 +62,25 @@
 @keyframes strategic-light-pulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
 @keyframes strategic-contact-node { to { transform: rotate(360deg) translateX(22px) rotate(-360deg); } }
 
+@keyframes strategic-mobile-icon-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .motion-ready .orbital-ring { animation-duration: 28s; }
+  .motion-ready .orbital-ellipse { animation-duration: 24s; }
+  .motion-ready .ellipse-two { animation-duration: 29s; }
+  .motion-ready .orbital-core { animation-duration: 3.2s; }
+  .motion-ready .live-dot { animation-duration: 1.6s; }
+  .motion-ready .project-art .art-ring-dash { animation-duration: 28s; }
+  .motion-ready .software-card-icon svg {
+    animation: strategic-mobile-icon-float 3.4s ease-in-out infinite;
+    animation-delay: calc(var(--service-order, 0) * -0.75s);
+    transform-origin: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .motion-ready .hero-kicker,
   .motion-ready .hero-title-line,
