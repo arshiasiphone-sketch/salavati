@@ -41,7 +41,7 @@ export default function Header({ language }: { language: "fa" | "en" }) {
   }, [menuOpen]);
 
   return <header className="site-header">
-    <a className="wordmark" href="#top"><span className="wordmark-symbol">S<span>.</span></span><span className="wordmark-name">{isFa ? "استراتژی / اجرا" : "STRATEGY / EXECUTION"}</span></a>
+    <Link className="wordmark" href="/"><span className="wordmark-symbol">ST<span>.</span></span><span className="wordmark-name">STMarketing</span></Link>
     <nav className={`primary-nav ${menuOpen ? "nav-open" : ""}`} aria-label={isFa ? "ناوبری اصلی" : "Main navigation"}>
       {[...t.nav.slice(0, 3), isFa ? "خدمات تیم" : "Team services", ...t.nav.slice(3)].map((label, index) => <a key={NAV_IDS[index]} href={`#${NAV_IDS[index]}`} onClick={() => setMenuOpen(false)}>{label}</a>)}<Link className="nav-blog-link" href="/blog" onClick={() => setMenuOpen(false)}>{isFa ? "مجله" : "Journal"}<span aria-hidden>↗</span></Link>
     </nav>

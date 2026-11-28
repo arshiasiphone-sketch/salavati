@@ -11,3 +11,7 @@ next-env.d.ts
 # Local deployment secrets
 secret.txt
 
+# Payload CMS local database and uploaded media
+data/
+public/media/
+

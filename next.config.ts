@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
+import { withPayload } from "@payloadcms/next/withPayload";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  images: { remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }] },
 };
-export default nextConfig;
+export default withPayload(nextConfig);

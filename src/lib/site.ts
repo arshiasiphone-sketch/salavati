@@ -1,5 +1,7 @@
 export function getSiteOrigin(): string | null {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const raw = configured || (vercelProductionHost ? `https://${vercelProductionHost}` : undefined);
   if (!raw) return null;
   try {
     const url = new URL(raw);
