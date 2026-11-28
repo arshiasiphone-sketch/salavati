@@ -25,6 +25,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 import { Logo as Logo_9c8b9eebdddf4b4d9ac2a8d4a8b67f20 } from './Logo'
 import { Welcome as Welcome_1b7f5aab76e34d56a9e4a21bc2b3f8a1 } from './Welcome'
 import { default as Dashboard_1f0a7a0e9c4b4c1e9f5a6d7b8c9d0e1f } from './Dashboard'
+import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler } from '@payloadcms/storage-vercel-blob/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -54,5 +55,6 @@ export const importMap = {
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "./admin/Logo#Logo": Logo_9c8b9eebdddf4b4d9ac2a8d4a8b67f20,
   "./admin/Welcome#Welcome": Welcome_1b7f5aab76e34d56a9e4a21bc2b3f8a1,
-  "./admin/Dashboard#default": Dashboard_1f0a7a0e9c4b4c1e9f5a6d7b8c9d0e1f
+  "./admin/Dashboard#default": Dashboard_1f0a7a0e9c4b4c1e9f5a6d7b8c9d0e1f,
+  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler
 }
